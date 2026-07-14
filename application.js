@@ -5,7 +5,7 @@ import { ALLOT_OISS, ALLOT_IMQ, ALLOT_CIE, ALLOT_FGEN, ALLOT_DOS } from './defin
 import { MSG_TITLE_SUCCESS, MSG_TITLE_FAIL, MSG_REQUEST_RECEIVED, MSG_NO_LAPTOPS, MSG_NONE_AT_LOCATION, MSG_GENERAL_ERROR, MSG_TIMEOUT_ERROR, MSG_INVALID_STUDENT, MSG_DUPLICATE_REQUEST, MSG_ACCT_NOT_FOUND, MSG_INCOMPLETE_FORM, MSG_OUT_OF_STATE, MSG_APPN_TOO_EARLY, MSG_APPN_TOO_LATE } from './defines.js'
 import { MSG_APPN_PERIOD_CLOSED, APPN_START_DATE, APPN_END_DATE, OPEN_START_DATE } from './defines.js'
 
-// JavaScript for application.php
+// JavaScript for application.html
 //
 // Get LDAP info for user, which determines possible approval offices
 // Check if user is already in the database, indicating that they've already submitted an applicaton for this period
@@ -74,6 +74,7 @@ function disableForm() {
 }
 
 
+// function sendEmailToOffice(officeName, id, name, email, campus, reason, officeRemaining, campusRemaining) {
 function sendEmailToOffice(officeName, id, name, email, campus, justification, officeRemaining) {
 	console.log("sendemail function called for: " + officeName);
 
@@ -227,6 +228,7 @@ function displayLocationDialog(success, msgTitle, msgText, redirectOnClose = fal
 // It uses global variables: offices, officeCounts, id, fullName, email, phone, campus
 // Don't process requests for userids already in DB
 
+//TODO: Move all the message titles and text strings to defines.js
 function processRequestWhenArraysPopulated() {
 	if (!invalidUser) {
 		console.log("processRequest called for: " + offices);
@@ -384,6 +386,7 @@ function processRequestWhenArraysPopulated() {
 					let allOffices = offices.join(',');
 					console.log("no office was found for request, allOffices: " + allOffices);
 
+					//JACK: Add a check so we don't keep writing the same user to database. 
 					// If we've rejected them for the current year, we shouldn't keep adding them.
 					$.when($.get("is-user-in-db.php", { userid: id })).then(function (data) {
 						console.log("is-user-in-db.php called when no offices found, returned: " + data);
@@ -407,6 +410,17 @@ function processRequestWhenArraysPopulated() {
 
 						}
 					});
+
+					// Write to database indicating no laptops were available for student's office
+					// console.log("justification before db-insert-no-laptops-at-office: " + justification);
+					// $.post("db-insert-no-laptops-at-office.php", { userid: id, name: fullName, email: email, office: lendingOffice, justification: justification, campus: campus, alloffices: allOffices, unavailable: unavailOffices })
+					// 	.done(function(data) {
+					// 		let result = JSON.parse(data);
+					// 		console.log("data returned by db-insert-no-laptops-at-office.php: " + result);
+					// 		lendingOffice = "";
+					// 		displayDialog(false, MSG_TITLE_FAIL, MSG_NO_LAPTOPS);
+					// 	});
+
 				}
 
 			} else {
@@ -475,6 +489,11 @@ String.prototype.isValidDate = function () {
 }
 
 $(document).ready(function () {
+	// Disable this code
+	disableForm();
+	return false;
+
+
 	clearForm();
 
 	// Block the form outside of the application dates
@@ -626,6 +645,7 @@ $(document).ready(function () {
 					console.log("user belongs to these offices: " + offices);
 
 					/********************************************************************** */
+					//JACK: Temporarily check if CIE/international and block applications
 					// offices holds an array of strings. CIE should just have one string, "cie"
 					// if(offices.includes("cie")) {
 					// 	console.log("No laptops remaining (CIE)");
@@ -783,7 +803,7 @@ $(document).ready(function () {
 
 			// Check whether arrays have been populated
 			// Make this a timer, and give it a long time before giving up
-			waitInterval = setInterval(processRequestWhenArraysPopulated, INTERVAL_TIMER);
+			// waitInterval = setInterval(processRequestWhenArraysPopulated, INTERVAL_TIMER);
 		}
 	});
 

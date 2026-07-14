@@ -6,12 +6,12 @@
  *
  */
 // Import constants from another file, as multiple files will need access to them
-import { ALLOT_OISS, ALLOT_IMQ, ALLOT_CIE, ALLOT_FGEN, ALLOT_DOS } from './defines.js'
+import { ALLOT_OISS,ALLOT_IMQ,ALLOT_CIE,ALLOT_FGEN,ALLOT_DOS } from './defines.js'
 import { MSG_NO_OFFICES_AVAIL } from './defines.js'
 import { APPN_START_DATE, APPN_END_DATE, OPEN_START_DATE } from './defines.js'
 
 
-$(document).ready(function () {
+$(document).ready(function() {
 	console.log("document.ready in approval.js");
 
 	const queryString = window.location.search;
@@ -40,7 +40,7 @@ $(document).ready(function () {
 	// We need to know quotas/allotment here, so centralize those equates 
 	//
 	$.get("get-office-counts.php")
-		.done(function (data) {
+		.done(function(data) {
 			console.log("data from get-office-counts.php: " + data);
 			// data looks like this:
 			// {"cie":1,"dos":2,"imq":1,"oiss":0,"fgen":0,"flagstaff":350,"northvalley":20,"yuma":20}
@@ -51,7 +51,7 @@ $(document).ready(function () {
 			const counts = JSON.parse(data);
 
 			// Check that we have some number for the count, i.e., counts are not zero
-			if (counts[campus] > 0) {
+			if(counts[campus] > 0) {
 
 				// Find the office in the data that was passed back, and retrieve the count of those already in use
 				let inUse = 0;
@@ -59,7 +59,7 @@ $(document).ready(function () {
 				// Check for campus location to make sure there are laptops at user's location
 				console.log("Pickup locn from URL: " + campus);
 				var campusLaptopsRemaining = 0;
-				switch (campus) {
+				switch(campus) {
 					case "flagstaff":
 					case "northvalley":
 					case "yuma":
@@ -69,11 +69,11 @@ $(document).ready(function () {
 				}
 
 				// We can only lend a laptop if there are laptops remaining at desired pickup location
-				if (campusLaptopsRemaining > 0) {
+				if(campusLaptopsRemaining > 0) {
 
 					// Iterate over keys to find the office, then get the count of those already in use for that office
-					for (let key in counts) {
-						if (key == office) {
+					for(let key in counts) {
+						if(key == office) {
 							console.log("key: " + key);
 							inUse = counts[key];
 							console.log("inUse value: " + inUse);
@@ -86,16 +86,16 @@ $(document).ready(function () {
 					//TODO: Move getAllotment to common code so application.js can also use it
 					allotValue = getAllotment(office);
 					console.log("allotValue: " + allotValue);
-
+					
 					// Compare those already in use with their allotments to see if we can fulfill the request
-					if (inUse < allotValue) {
+					if(inUse < allotValue) {
 						console.log("Allotment still available for: " + office);
 						// Set the flag first before we do the asynchronous approval call
 						officeFound = true;
 
 						// There are still laptops remaining. Call PHP file to process the approval
 						$.get("process-approval.php", { uid: userId, email: email, office: office, campus: campus })
-							.done(function (data) {
+							.done(function(data) {
 								console.log("We returned from process-approval.php");
 								console.log("data: " + data);
 								// Data is returned as "SUCCESS|FAIL,message"
@@ -105,14 +105,14 @@ $(document).ready(function () {
 								let msg = data.split(',')[1].trim();
 								console.log("process-approval.php msg: " + msg);
 								$("#approvalResult").html(msg);
-							});
+						});
 					} else {
 						// Check if user has another office to try, keeping track of the ones we've tried.
 						console.log("no laptops remaining from this office: " + office);
 
 						// Get user's offices
-						$.get("get-user-offices.php", { uid: userId })
-							.done(function (data) {
+						$.get("get-user-offices.php", {uid: userId})
+							.done(function(data) {
 								console.log("get-user-offices returned: " + data);
 								data = JSON.parse(data);
 								console.log("parsed get-user-offices returned: " + data);
@@ -124,7 +124,7 @@ $(document).ready(function () {
 								let results = data.split(",");
 								console.log("results: " + results);
 
-								if (results[0] == "SUCCESS") {
+								if(results[0] == "SUCCESS") {
 									console.log("Successfully read user's offices");
 									results.shift(); 	// Remove the SUCCESS value
 
@@ -137,7 +137,7 @@ $(document).ready(function () {
 									console.log("allArr: " + allArr);
 
 									// If UNAVAILABLE has an empty string in it, pop it off the array
-									if (results[results.length - 1] == "") {
+									if(results[results.length - 1] == "") {
 										results.pop();
 									}
 
@@ -151,13 +151,14 @@ $(document).ready(function () {
 
 
 									// Loop through the list of available offices in case user has more than 1 possible
-									for (const userOffice of allArr) {
+									// for(let userOffice in allArr) {	// DO NOT USE "for in" for array values!
+									for(const userOffice of allArr) {
 										// Stop looking for alternate offices once we find one
-										if (officeFound) {
+										if(officeFound) {
 											break;
 										}
 										// Skip original office, which we know does not have any laptops remaining
-										if (userOffice != office) {
+										if(userOffice != office) {
 											console.log("we found a new office to check");
 
 											// counts holds current laptops in use, so compare with allotment to make sure there are laptops remaining for this office
@@ -165,8 +166,8 @@ $(document).ready(function () {
 											// userOffice holds office to check, so counts[userOffice] holds count for a particular office
 
 											// Iterate over keys to find the office, then get the count of those already in use for that office
-											for (let key in counts) {
-												if (key == userOffice) {
+											for(let key in counts) {
+												if(key == userOffice) {
 													console.log("key2: " + key);
 													inUse = counts[key];
 													console.log("inUse2 value: " + inUse);
@@ -175,9 +176,11 @@ $(document).ready(function () {
 											}
 
 											// What's the allotment for this office?
+
+											//TODO: Move getAllotment to common code so application.js can also use it
 											allotValue = getAllotment(userOffice);
 											console.log("allotValue: " + allotValue);
-
+											
 											// Compare those already in use with their allotments to see if we can fulfill the request
 											//TODO: There is a problem with this logic: This code runs when a specific office is trying
 											//		to approve a request. If we arrive here, it means that office has no laptops
@@ -190,11 +193,12 @@ $(document).ready(function () {
 											//		the email to student after all offices are exhausted. Yikes. 
 											//		We want to update the DB entry to change the OFFICE to the new one to try, add
 											//		the previous office to the comma-separated UNAVAILABLE string, and email the new office.
-											if (inUse < allotValue) {
+											if(inUse < allotValue) {
 												// Set flag before we make the async call
 												officeFound = true;
 
 												// Convert offices arrays to comma, separated strings first
+												// let allOffices = offices.join();
 												let unavailOffices = unavailArr.join();
 												console.log("unavailOffices: " + unavailOffices);
 
@@ -202,28 +206,28 @@ $(document).ready(function () {
 												let remaining = allotValue - counts[userOffice] < 0 ? 0 : allotValue - counts[userOffice];
 												console.log("remaining (for alternate office): " + remaining);
 												$.post("try-alt-office.php", { userid: userId, office: userOffice, officeremaining: remaining, unavailable: unavailOffices })
-													.done(function (data) {
+													.done(function(data) {
 														console.log("try-alt-office returned: " + data);
 														let decoded = JSON.parse(data);
 														console.log("JSON decoded: " + decoded);
-														if (decoded.result == "SUCCESS") {
+														if(decoded.result == "SUCCESS") {
 															console.log("we got the data back we need to send email to office");
 
 															$("#approvalInProgress").html("ERROR");
 															$("#approvalResult").html("There were no laptops remaining for the student in your office. However, they may qualify for another office. Their application has been forwarded to that office.");
-
+															
 															// Email needs to be done from the PHP server, not from the client.
 															$.post("send-email-to-office.php", { office: userOffice, userid: decoded.userid, username: decoded.username, useremail: decoded.useremail, campus: decoded.campus, justification: decoded.justification, officerem: remaining })
-																.done(function (data) {
+																.done(function(data) {
 																	console.log("data returned by send-email-to-office.php: " + data);
-																});
+															});
 														} else {
 															//TODO: What to do if alternate office fails?
 															$("#approvalInProgress").html(decoded.result);
 															let html = "We were unable to approve your request";
 															$("#approvalResult").html(decoded.reason);
 														}
-													});
+												});
 
 											} else {
 												// Add to list of UNAVAILABLE offices
@@ -233,11 +237,11 @@ $(document).ready(function () {
 										}
 									} //END for loop of alternate offices to check
 
-									if (!officeFound) {
+									if(!officeFound) {
 										// We've tried everywhere but there are no laptops remaining for any of the student's offices
 										let unavailOffices = unavailArr.join();
 										$.post("db-update-no-laptops-at-office.php", { userid: userId, office: office, unavailable: unavailOffices })
-											.done(function (data) {
+											.done(function(data) {
 												console.log("data returned by db-update-no-laptops-at-office.php: " + data);
 												$("#approvalInProgress").html("ERROR");		// Clear out in progress message and insert a heading
 												$("#approvalResult").html(MSG_NO_OFFICES_AVAIL);
@@ -253,14 +257,14 @@ $(document).ready(function () {
 									$("#approvalResult").html(data);
 								}
 
-							});
+						});
 
 					}
-
+				
 				} else {
 					//TODO: Write to DB DENIAL fields if denied due to no laptops at pickup location
 					$.post("db-update-no-laptops-at-campus.php", { userid: userId, campus: campus })
-						.done(function (data) {
+						.done(function(data) {
 							console.log("data returned by db-update-no-laptops-at-campus.php: " + data);
 							$("#approvalInProgress").html("ERROR");
 							$("#approvalResult").html("Sorry, there are no longer any laptops available at your location. Please contact the Cline Library Ask Us desk at (928)523-2173 for assistance.");
@@ -280,13 +284,13 @@ $(document).ready(function () {
 			// Remove loading indicator animation, as we should have already displayed a result
 			$(".loading-indicator").css("visibility", "hidden");
 
-		});
+	});
 
 }); // END document.ready()
 
 function getAllotment(office) {
 	var allotment = 0;
-	switch (office.toLowerCase()) {
+	switch(office.toLowerCase()) {
 		case "cie":
 			allotment = ALLOT_CIE;
 			break;
