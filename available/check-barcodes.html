@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Check Barcodes for Long-term Laptop Mismatches</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<!-- 
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css"/>
+<link rel="stylesheet" href="https://netdna.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.css" />
+<link rel="shortcut icon" href="favicon.ico" type="image/x-icon"> -->
+<!-- Popper tooltip & popover support, must be loaded before bootstrap -->
+<!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script> -->
+
+<style>
+p, div {
+	font-size: 1.25rem;
+}
+#waiting {
+	visibility: visible;
+}
+#mismatchMsg {
+	display: none;
+}
+#loadingData {
+	/* visibility: hidden; */
+	display: none;
+}
+#loadingData img {
+	width: 32px;
+	height: 32px;
+}
+</style>
+</head>
+<body>
+<h1>Long-term Laptop Mismatches</h1>
+<p id="mismatchMsg">The following laptops have chronology_j values in Alma, but are not checked out or on hold.</p>
+<div id="loadingData">Please wait while we check laptop data<img src="hourglass.gif"></div>
+<div id="mismatchData"></div>
+
+
+<script>
+$(document).ready(function() {
+	console.log("we're in the javascript");
+	$("#loadingData").css("display", "block");
+
+	// Call the PHP file to display the results
+	$.get("get-barcode-mismatches.php")
+		.done(function(data) {
+			console.log("get-barcode-mismatches.php returned data");
+			$("#loadingData").css("display", "none");
+
+			const mismatches = JSON.parse(data);
+			if(mismatches.length == 0) {
+				$("#mismatchData").html("No mismatches found, laptop records are all good!<br>");
+			} else {
+				$("#mismatchMsg").css("display", "block");
+				let str = "";
+				mismatches.forEach(function(item, index) {
+					str += "barcode: " + item.barcode +", status: " + item.status + "<br>";
+				});
+				$("#mismatchData").html(str);
+
+			}
+
+		});
+
+});
+</script>
+</body>
+</html>

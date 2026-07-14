@@ -1,0 +1,1394 @@
+{
+  "item": [
+    {
+      "bib_data": {
+        "mms_id": "991009303568203842",
+        "bib_suppress_from_publishing": "true",
+        "title": "Laptop Long Term.",
+        "author": null,
+        "issn": null,
+        "isbn": null,
+        "complete_edition": "",
+        "link": "https://api-na.hosted.exlibrisgroup.com/almaws/v1/bibs/991009303568203842"
+      },
+      "holding_data": {
+        "holding_id": "22234061540003842",
+        "holding_suppress_from_publishing": "false",
+        "permanent_call_number_type": {
+          "value": "4",
+          "desc": "Shelving control number"
+        },
+        "permanent_call_number": "Laptop Long Term",
+        "call_number_type": {
+          "value": "4",
+          "desc": "Shelving control number"
+        },
+        "call_number": "Laptop Long Term",
+        "accession_number": "",
+        "copy_id": "",
+        "in_temp_location": false,
+        "temp_library": {
+          "value": null,
+          "desc": null
+        },
+        "temp_location": {
+          "value": null,
+          "desc": null
+        },
+        "temp_call_number_type": {
+          "value": "",
+          "desc": null
+        },
+        "temp_call_number": "",
+        "temp_call_number_source": "",
+        "temp_policy": {
+          "value": "",
+          "desc": null
+        },
+        "link": "https://api-na.hosted.exlibrisgroup.com/almaws/v1/bibs/991009303568203842/holdings/22234061540003842"
+      },
+      "item_data": {
+        "pid": "23234231520003842",
+        "barcode": "5151",
+        "creation_date": "2021-11-23Z",
+        "modification_date": "2021-11-23Z",
+        "base_status": {
+          "value": "1",
+          "desc": "Item in place"
+        },
+        "awaiting_reshelving": false,
+        "physical_material_type": {
+          "value": "LPTOP",
+          "desc": "Laptop"
+        },
+        "policy": {
+          "value": "Fixed Laptop Time",
+          "desc": "Fixed Laptop Time"
+        },
+        "provenance": {
+          "value": "",
+          "desc": null
+        },
+        "po_line": "",
+        "year_of_issue": "",
+        "enumeration_a": "",
+        "enumeration_b": "",
+        "enumeration_c": "",
+        "enumeration_d": "",
+        "enumeration_e": "",
+        "enumeration_f": "",
+        "enumeration_g": "",
+        "enumeration_h": "",
+        "chronology_i": "",
+        "chronology_j": "",
+        "chronology_k": "",
+        "chronology_l": "",
+        "chronology_m": "",
+        "break_indicator": {
+          "value": "",
+          "desc": null
+        },
+        "pattern_type": {
+          "value": "",
+          "desc": null
+        },
+        "linking_number": "",
+        "type_of_unit": "",
+        "description": "",
+        "replacement_cost": 1500,
+        "receiving_operator": "",
+        "process_type": {
+          "value": "",
+          "desc": null
+        },
+        "inventory_number": "DUMMY_RECORD_3",
+        "inventory_date": "2020-08-30Z",
+        "inventory_price": "",
+        "library": {
+          "value": "YUMA",
+          "desc": "Yuma Library"
+        },
+        "location": {
+          "value": "yumaeq",
+          "desc": "Yuma Service Desk"
+        },
+        "alternative_call_number": "5151",
+        "alternative_call_number_type": {
+          "value": "",
+          "desc": null
+        },
+        "storage_location_id": "",
+        "pages": "",
+        "pieces": "",
+        "public_note": "",
+        "fulfillment_note": "",
+        "internal_note_1": "",
+        "internal_note_2": "",
+        "internal_note_3": "",
+        "statistics_note_1": "",
+        "statistics_note_2": "",
+        "statistics_note_3": "",
+        "requested": false,
+        "edition": null,
+        "imprint": null,
+        "language": null,
+        "physical_condition": {
+          "value": null,
+          "desc": null
+        }
+      },
+      "link": "https://api-na.hosted.exlibrisgroup.com/almaws/v1/bibs/991009303568203842/holdings/22234061540003842/items/23234231520003842"
+    },
+    {
+      "bib_data": {
+        "mms_id": "991009303568203842",
+        "bib_suppress_from_publishing": "true",
+        "title": "Laptop Long Term.",
+        "author": null,
+        "issn": null,
+        "isbn": null,
+        "complete_edition": "",
+        "link": "https://api-na.hosted.exlibrisgroup.com/almaws/v1/bibs/991009303568203842"
+      },
+      "holding_data": {
+        "holding_id": "22220499740003842",
+        "holding_suppress_from_publishing": "false",
+        "permanent_call_number_type": {
+          "value": "4",
+          "desc": "Shelving control number"
+        },
+        "permanent_call_number": "Laptop Long Term",
+        "call_number_type": {
+          "value": "4",
+          "desc": "Shelving control number"
+        },
+        "call_number": "Laptop Long Term",
+        "accession_number": "",
+        "copy_id": "",
+        "in_temp_location": false,
+        "temp_library": {
+          "value": null,
+          "desc": null
+        },
+        "temp_location": {
+          "value": null,
+          "desc": null
+        },
+        "temp_call_number_type": {
+          "value": "",
+          "desc": null
+        },
+        "temp_call_number": "",
+        "temp_call_number_source": "",
+        "temp_policy": {
+          "value": "",
+          "desc": null
+        },
+        "link": "https://api-na.hosted.exlibrisgroup.com/almaws/v1/bibs/991009303568203842/holdings/22220499740003842"
+      },
+      "item_data": {
+        "pid": "23231288840003842",
+        "barcode": "A10209067505",
+        "creation_date": "2021-09-30Z",
+        "modification_date": "2021-11-19Z",
+        "base_status": {
+          "value": "0",
+          "desc": "Item not in place"
+        },
+        "awaiting_reshelving": false,
+        "physical_material_type": {
+          "value": "LPTOP",
+          "desc": "Laptop"
+        },
+        "policy": {
+          "value": "Fixed Laptop Time",
+          "desc": "Fixed Laptop Time"
+        },
+        "provenance": {
+          "value": "",
+          "desc": null
+        },
+        "po_line": "",
+        "year_of_issue": "",
+        "enumeration_a": "",
+        "enumeration_b": "",
+        "enumeration_c": "",
+        "enumeration_d": "",
+        "enumeration_e": "",
+        "enumeration_f": "",
+        "enumeration_g": "",
+        "enumeration_h": "",
+        "chronology_i": "",
+        "chronology_j": "",
+        "chronology_k": "",
+        "chronology_l": "",
+        "chronology_m": "",
+        "break_indicator": {
+          "value": "",
+          "desc": null
+        },
+        "pattern_type": {
+          "value": "",
+          "desc": null
+        },
+        "linking_number": "",
+        "type_of_unit": "",
+        "description": "",
+        "replacement_cost": 1500,
+        "receiving_operator": "",
+        "process_type": {
+          "value": "LOAN",
+          "desc": "Loan"
+        },
+        "inventory_number": "HCZ6003",
+        "inventory_date": "2020-08-30Z",
+        "inventory_price": "",
+        "library": {
+          "value": "CLINE",
+          "desc": "Cline Library"
+        },
+        "location": {
+          "value": "medeq",
+          "desc": "Main Desk Equipment"
+        },
+        "alternative_call_number": "198",
+        "alternative_call_number_type": {
+          "value": "",
+          "desc": null
+        },
+        "storage_location_id": "",
+        "pages": "",
+        "pieces": "",
+        "public_note": "",
+        "fulfillment_note": "",
+        "internal_note_1": "",
+        "internal_note_2": "",
+        "internal_note_3": "",
+        "statistics_note_1": "",
+        "statistics_note_2": "",
+        "statistics_note_3": "",
+        "requested": false,
+        "edition": null,
+        "imprint": null,
+        "language": null,
+        "physical_condition": {
+          "value": null,
+          "desc": null
+        }
+      },
+      "link": "https://api-na.hosted.exlibrisgroup.com/almaws/v1/bibs/991009303568203842/holdings/22220499740003842/items/23231288840003842"
+    },
+    {
+      "bib_data": {
+        "mms_id": "991009303568203842",
+        "bib_suppress_from_publishing": "true",
+        "title": "Laptop Long Term.",
+        "author": null,
+        "issn": null,
+        "isbn": null,
+        "complete_edition": "",
+        "link": "https://api-na.hosted.exlibrisgroup.com/almaws/v1/bibs/991009303568203842"
+      },
+      "holding_data": {
+        "holding_id": "22220499740003842",
+        "holding_suppress_from_publishing": "false",
+        "permanent_call_number_type": {
+          "value": "4",
+          "desc": "Shelving control number"
+        },
+        "permanent_call_number": "Laptop Long Term",
+        "call_number_type": {
+          "value": "4",
+          "desc": "Shelving control number"
+        },
+        "call_number": "Laptop Long Term",
+        "accession_number": "",
+        "copy_id": "",
+        "in_temp_location": false,
+        "temp_library": {
+          "value": null,
+          "desc": null
+        },
+        "temp_location": {
+          "value": null,
+          "desc": null
+        },
+        "temp_call_number_type": {
+          "value": "",
+          "desc": null
+        },
+        "temp_call_number": "",
+        "temp_call_number_source": "",
+        "temp_policy": {
+          "value": "",
+          "desc": null
+        },
+        "link": "https://api-na.hosted.exlibrisgroup.com/almaws/v1/bibs/991009303568203842/holdings/22220499740003842"
+      },
+      "item_data": {
+        "pid": "23231199150003842",
+        "barcode": "A10209067301",
+        "creation_date": "2021-09-17Z",
+        "modification_date": "2021-11-19Z",
+        "base_status": {
+          "value": "0",
+          "desc": "Item not in place"
+        },
+        "awaiting_reshelving": false,
+        "physical_material_type": {
+          "value": "LPTOP",
+          "desc": "Laptop"
+        },
+        "policy": {
+          "value": "Fixed Laptop Time",
+          "desc": "Fixed Laptop Time"
+        },
+        "provenance": {
+          "value": "",
+          "desc": null
+        },
+        "po_line": "",
+        "year_of_issue": "",
+        "enumeration_a": "",
+        "enumeration_b": "",
+        "enumeration_c": "",
+        "enumeration_d": "",
+        "enumeration_e": "",
+        "enumeration_f": "",
+        "enumeration_g": "",
+        "enumeration_h": "",
+        "chronology_i": "",
+        "chronology_j": "",
+        "chronology_k": "",
+        "chronology_l": "",
+        "chronology_m": "",
+        "break_indicator": {
+          "value": "",
+          "desc": null
+        },
+        "pattern_type": {
+          "value": "",
+          "desc": null
+        },
+        "linking_number": "",
+        "type_of_unit": "",
+        "description": "",
+        "replacement_cost": 1500,
+        "receiving_operator": "",
+        "process_type": {
+          "value": "LOAN",
+          "desc": "Loan"
+        },
+        "inventory_number": "C4Z6003",
+        "inventory_date": "2020-08-31Z",
+        "inventory_price": "",
+        "library": {
+          "value": "CLINE",
+          "desc": "Cline Library"
+        },
+        "location": {
+          "value": "medeq",
+          "desc": "Main Desk Equipment"
+        },
+        "alternative_call_number": "194",
+        "alternative_call_number_type": {
+          "value": "",
+          "desc": null
+        },
+        "storage_location_id": "",
+        "pages": "",
+        "pieces": "",
+        "public_note": "",
+        "fulfillment_note": "",
+        "internal_note_1": "",
+        "internal_note_2": "",
+        "internal_note_3": "",
+        "statistics_note_1": "",
+        "statistics_note_2": "",
+        "statistics_note_3": "",
+        "requested": false,
+        "edition": null,
+        "imprint": null,
+        "language": null,
+        "physical_condition": {
+          "value": null,
+          "desc": null
+        }
+      },
+      "link": "https://api-na.hosted.exlibrisgroup.com/almaws/v1/bibs/991009303568203842/holdings/22220499740003842/items/23231199150003842"
+    },
+    {
+      "bib_data": {
+        "mms_id": "991009303568203842",
+        "bib_suppress_from_publishing": "true",
+        "title": "Laptop Long Term.",
+        "author": null,
+        "issn": null,
+        "isbn": null,
+        "complete_edition": "",
+        "link": "https://api-na.hosted.exlibrisgroup.com/almaws/v1/bibs/991009303568203842"
+      },
+      "holding_data": {
+        "holding_id": "22220499740003842",
+        "holding_suppress_from_publishing": "false",
+        "permanent_call_number_type": {
+          "value": "4",
+          "desc": "Shelving control number"
+        },
+        "permanent_call_number": "Laptop Long Term",
+        "call_number_type": {
+          "value": "4",
+          "desc": "Shelving control number"
+        },
+        "call_number": "Laptop Long Term",
+        "accession_number": "",
+        "copy_id": "",
+        "in_temp_location": false,
+        "temp_library": {
+          "value": null,
+          "desc": null
+        },
+        "temp_location": {
+          "value": null,
+          "desc": null
+        },
+        "temp_call_number_type": {
+          "value": "",
+          "desc": null
+        },
+        "temp_call_number": "",
+        "temp_call_number_source": "",
+        "temp_policy": {
+          "value": "",
+          "desc": null
+        },
+        "link": "https://api-na.hosted.exlibrisgroup.com/almaws/v1/bibs/991009303568203842/holdings/22220499740003842"
+      },
+      "item_data": {
+        "pid": "23231199140003842",
+        "barcode": "A10209067068",
+        "creation_date": "2021-09-17Z",
+        "modification_date": "2021-11-19Z",
+        "base_status": {
+          "value": "0",
+          "desc": "Item not in place"
+        },
+        "awaiting_reshelving": false,
+        "physical_material_type": {
+          "value": "LPTOP",
+          "desc": "Laptop"
+        },
+        "policy": {
+          "value": "Fixed Laptop Time",
+          "desc": "Fixed Laptop Time"
+        },
+        "provenance": {
+          "value": "",
+          "desc": null
+        },
+        "po_line": "",
+        "year_of_issue": "",
+        "enumeration_a": "",
+        "enumeration_b": "",
+        "enumeration_c": "",
+        "enumeration_d": "",
+        "enumeration_e": "",
+        "enumeration_f": "",
+        "enumeration_g": "",
+        "enumeration_h": "",
+        "chronology_i": "",
+        "chronology_j": "",
+        "chronology_k": "",
+        "chronology_l": "",
+        "chronology_m": "",
+        "break_indicator": {
+          "value": "",
+          "desc": null
+        },
+        "pattern_type": {
+          "value": "",
+          "desc": null
+        },
+        "linking_number": "",
+        "type_of_unit": "",
+        "description": "",
+        "replacement_cost": 1500,
+        "receiving_operator": "",
+        "process_type": {
+          "value": "LOAN",
+          "desc": "Loan"
+        },
+        "inventory_number": "H3Z6003",
+        "inventory_date": "2020-08-31Z",
+        "inventory_price": "",
+        "library": {
+          "value": "CLINE",
+          "desc": "Cline Library"
+        },
+        "location": {
+          "value": "medeq",
+          "desc": "Main Desk Equipment"
+        },
+        "alternative_call_number": "195",
+        "alternative_call_number_type": {
+          "value": "",
+          "desc": null
+        },
+        "storage_location_id": "",
+        "pages": "",
+        "pieces": "",
+        "public_note": "",
+        "fulfillment_note": "",
+        "internal_note_1": "",
+        "internal_note_2": "",
+        "internal_note_3": "",
+        "statistics_note_1": "",
+        "statistics_note_2": "",
+        "statistics_note_3": "",
+        "requested": false,
+        "edition": null,
+        "imprint": null,
+        "language": null,
+        "physical_condition": {
+          "value": null,
+          "desc": null
+        }
+      },
+      "link": "https://api-na.hosted.exlibrisgroup.com/almaws/v1/bibs/991009303568203842/holdings/22220499740003842/items/23231199140003842"
+    },
+    {
+      "bib_data": {
+        "mms_id": "991009303568203842",
+        "bib_suppress_from_publishing": "true",
+        "title": "Laptop Long Term.",
+        "author": null,
+        "issn": null,
+        "isbn": null,
+        "complete_edition": "",
+        "link": "https://api-na.hosted.exlibrisgroup.com/almaws/v1/bibs/991009303568203842"
+      },
+      "holding_data": {
+        "holding_id": "22220499740003842",
+        "holding_suppress_from_publishing": "false",
+        "permanent_call_number_type": {
+          "value": "4",
+          "desc": "Shelving control number"
+        },
+        "permanent_call_number": "Laptop Long Term",
+        "call_number_type": {
+          "value": "4",
+          "desc": "Shelving control number"
+        },
+        "call_number": "Laptop Long Term",
+        "accession_number": "",
+        "copy_id": "",
+        "in_temp_location": false,
+        "temp_library": {
+          "value": null,
+          "desc": null
+        },
+        "temp_location": {
+          "value": null,
+          "desc": null
+        },
+        "temp_call_number_type": {
+          "value": "",
+          "desc": null
+        },
+        "temp_call_number": "",
+        "temp_call_number_source": "",
+        "temp_policy": {
+          "value": "",
+          "desc": null
+        },
+        "link": "https://api-na.hosted.exlibrisgroup.com/almaws/v1/bibs/991009303568203842/holdings/22220499740003842"
+      },
+      "item_data": {
+        "pid": "23231199130003842",
+        "barcode": "A10209067115",
+        "creation_date": "2021-09-17Z",
+        "modification_date": "2021-11-19Z",
+        "base_status": {
+          "value": "0",
+          "desc": "Item not in place"
+        },
+        "awaiting_reshelving": false,
+        "physical_material_type": {
+          "value": "LPTOP",
+          "desc": "Laptop"
+        },
+        "policy": {
+          "value": "Fixed Laptop Time",
+          "desc": "Fixed Laptop Time"
+        },
+        "provenance": {
+          "value": "",
+          "desc": null
+        },
+        "po_line": "",
+        "year_of_issue": "",
+        "enumeration_a": "",
+        "enumeration_b": "",
+        "enumeration_c": "",
+        "enumeration_d": "",
+        "enumeration_e": "",
+        "enumeration_f": "",
+        "enumeration_g": "",
+        "enumeration_h": "",
+        "chronology_i": "",
+        "chronology_j": "",
+        "chronology_k": "",
+        "chronology_l": "",
+        "chronology_m": "",
+        "break_indicator": {
+          "value": "",
+          "desc": null
+        },
+        "pattern_type": {
+          "value": "",
+          "desc": null
+        },
+        "linking_number": "",
+        "type_of_unit": "",
+        "description": "",
+        "replacement_cost": 1500,
+        "receiving_operator": "",
+        "process_type": {
+          "value": "LOAN",
+          "desc": "Loan"
+        },
+        "inventory_number": "H227003",
+        "inventory_date": "2020-08-31Z",
+        "inventory_price": "",
+        "library": {
+          "value": "CLINE",
+          "desc": "Cline Library"
+        },
+        "location": {
+          "value": "medeq",
+          "desc": "Main Desk Equipment"
+        },
+        "alternative_call_number": "196",
+        "alternative_call_number_type": {
+          "value": "",
+          "desc": null
+        },
+        "storage_location_id": "",
+        "pages": "",
+        "pieces": "",
+        "public_note": "",
+        "fulfillment_note": "",
+        "internal_note_1": "",
+        "internal_note_2": "",
+        "internal_note_3": "",
+        "statistics_note_1": "",
+        "statistics_note_2": "",
+        "statistics_note_3": "",
+        "requested": false,
+        "edition": null,
+        "imprint": null,
+        "language": null,
+        "physical_condition": {
+          "value": null,
+          "desc": null
+        }
+      },
+      "link": "https://api-na.hosted.exlibrisgroup.com/almaws/v1/bibs/991009303568203842/holdings/22220499740003842/items/23231199130003842"
+    },
+    {
+      "bib_data": {
+        "mms_id": "991009303568203842",
+        "bib_suppress_from_publishing": "true",
+        "title": "Laptop Long Term.",
+        "author": null,
+        "issn": null,
+        "isbn": null,
+        "complete_edition": "",
+        "link": "https://api-na.hosted.exlibrisgroup.com/almaws/v1/bibs/991009303568203842"
+      },
+      "holding_data": {
+        "holding_id": "22220499740003842",
+        "holding_suppress_from_publishing": "false",
+        "permanent_call_number_type": {
+          "value": "4",
+          "desc": "Shelving control number"
+        },
+        "permanent_call_number": "Laptop Long Term",
+        "call_number_type": {
+          "value": "4",
+          "desc": "Shelving control number"
+        },
+        "call_number": "Laptop Long Term",
+        "accession_number": "",
+        "copy_id": "",
+        "in_temp_location": false,
+        "temp_library": {
+          "value": null,
+          "desc": null
+        },
+        "temp_location": {
+          "value": null,
+          "desc": null
+        },
+        "temp_call_number_type": {
+          "value": "",
+          "desc": null
+        },
+        "temp_call_number": "",
+        "temp_call_number_source": "",
+        "temp_policy": {
+          "value": "",
+          "desc": null
+        },
+        "link": "https://api-na.hosted.exlibrisgroup.com/almaws/v1/bibs/991009303568203842/holdings/22220499740003842"
+      },
+      "item_data": {
+        "pid": "23231199120003842",
+        "barcode": "A10209067165",
+        "creation_date": "2021-09-17Z",
+        "modification_date": "2021-11-19Z",
+        "base_status": {
+          "value": "0",
+          "desc": "Item not in place"
+        },
+        "awaiting_reshelving": false,
+        "physical_material_type": {
+          "value": "LPTOP",
+          "desc": "Laptop"
+        },
+        "policy": {
+          "value": "Fixed Laptop Time",
+          "desc": "Fixed Laptop Time"
+        },
+        "provenance": {
+          "value": "",
+          "desc": null
+        },
+        "po_line": "",
+        "year_of_issue": "",
+        "enumeration_a": "",
+        "enumeration_b": "",
+        "enumeration_c": "",
+        "enumeration_d": "",
+        "enumeration_e": "",
+        "enumeration_f": "",
+        "enumeration_g": "",
+        "enumeration_h": "",
+        "chronology_i": "",
+        "chronology_j": "",
+        "chronology_k": "",
+        "chronology_l": "",
+        "chronology_m": "",
+        "break_indicator": {
+          "value": "",
+          "desc": null
+        },
+        "pattern_type": {
+          "value": "",
+          "desc": null
+        },
+        "linking_number": "",
+        "type_of_unit": "",
+        "description": "",
+        "replacement_cost": 1500,
+        "receiving_operator": "",
+        "process_type": {
+          "value": "LOAN",
+          "desc": "Loan"
+        },
+        "inventory_number": "FWY6003",
+        "inventory_date": "2020-08-31Z",
+        "inventory_price": "",
+        "library": {
+          "value": "CLINE",
+          "desc": "Cline Library"
+        },
+        "location": {
+          "value": "medeq",
+          "desc": "Main Desk Equipment"
+        },
+        "alternative_call_number": "197",
+        "alternative_call_number_type": {
+          "value": "",
+          "desc": null
+        },
+        "storage_location_id": "",
+        "pages": "",
+        "pieces": "",
+        "public_note": "",
+        "fulfillment_note": "",
+        "internal_note_1": "",
+        "internal_note_2": "",
+        "internal_note_3": "",
+        "statistics_note_1": "",
+        "statistics_note_2": "",
+        "statistics_note_3": "",
+        "requested": false,
+        "edition": null,
+        "imprint": null,
+        "language": null,
+        "physical_condition": {
+          "value": null,
+          "desc": null
+        }
+      },
+      "link": "https://api-na.hosted.exlibrisgroup.com/almaws/v1/bibs/991009303568203842/holdings/22220499740003842/items/23231199120003842"
+    },
+    {
+      "bib_data": {
+        "mms_id": "991009303568203842",
+        "bib_suppress_from_publishing": "true",
+        "title": "Laptop Long Term.",
+        "author": null,
+        "issn": null,
+        "isbn": null,
+        "complete_edition": "",
+        "link": "https://api-na.hosted.exlibrisgroup.com/almaws/v1/bibs/991009303568203842"
+      },
+      "holding_data": {
+        "holding_id": "22220499740003842",
+        "holding_suppress_from_publishing": "false",
+        "permanent_call_number_type": {
+          "value": "4",
+          "desc": "Shelving control number"
+        },
+        "permanent_call_number": "Laptop Long Term",
+        "call_number_type": {
+          "value": "4",
+          "desc": "Shelving control number"
+        },
+        "call_number": "Laptop Long Term",
+        "accession_number": "",
+        "copy_id": "",
+        "in_temp_location": false,
+        "temp_library": {
+          "value": null,
+          "desc": null
+        },
+        "temp_location": {
+          "value": null,
+          "desc": null
+        },
+        "temp_call_number_type": {
+          "value": "",
+          "desc": null
+        },
+        "temp_call_number": "",
+        "temp_call_number_source": "",
+        "temp_policy": {
+          "value": "",
+          "desc": null
+        },
+        "link": "https://api-na.hosted.exlibrisgroup.com/almaws/v1/bibs/991009303568203842/holdings/22220499740003842"
+      },
+      "item_data": {
+        "pid": "23230954280003842",
+        "barcode": "A10209067018",
+        "creation_date": "2021-09-09Z",
+        "modification_date": "2021-11-19Z",
+        "base_status": {
+          "value": "0",
+          "desc": "Item not in place"
+        },
+        "awaiting_reshelving": false,
+        "physical_material_type": {
+          "value": "LPTOP",
+          "desc": "Laptop"
+        },
+        "policy": {
+          "value": "Fixed Laptop Time",
+          "desc": "Fixed Laptop Time"
+        },
+        "provenance": {
+          "value": "",
+          "desc": null
+        },
+        "po_line": "",
+        "year_of_issue": "",
+        "enumeration_a": "",
+        "enumeration_b": "",
+        "enumeration_c": "",
+        "enumeration_d": "",
+        "enumeration_e": "",
+        "enumeration_f": "",
+        "enumeration_g": "",
+        "enumeration_h": "",
+        "chronology_i": "",
+        "chronology_j": "",
+        "chronology_k": "",
+        "chronology_l": "",
+        "chronology_m": "",
+        "break_indicator": {
+          "value": "",
+          "desc": null
+        },
+        "pattern_type": {
+          "value": "",
+          "desc": null
+        },
+        "linking_number": "",
+        "type_of_unit": "",
+        "description": "",
+        "replacement_cost": 1500,
+        "receiving_operator": "",
+        "process_type": {
+          "value": "LOAN",
+          "desc": "Loan"
+        },
+        "inventory_number": "BDZ6003",
+        "inventory_date": "2020-08-30Z",
+        "inventory_price": "",
+        "library": {
+          "value": "CLINE",
+          "desc": "Cline Library"
+        },
+        "location": {
+          "value": "medeq",
+          "desc": "Main Desk Equipment"
+        },
+        "alternative_call_number": "193",
+        "alternative_call_number_type": {
+          "value": "",
+          "desc": null
+        },
+        "storage_location_id": "",
+        "pages": "",
+        "pieces": "",
+        "public_note": "",
+        "fulfillment_note": "",
+        "internal_note_1": "",
+        "internal_note_2": "",
+        "internal_note_3": "",
+        "statistics_note_1": "",
+        "statistics_note_2": "",
+        "statistics_note_3": "",
+        "requested": false,
+        "edition": null,
+        "imprint": null,
+        "language": null,
+        "physical_condition": {
+          "value": null,
+          "desc": null
+        }
+      },
+      "link": "https://api-na.hosted.exlibrisgroup.com/almaws/v1/bibs/991009303568203842/holdings/22220499740003842/items/23230954280003842"
+    },
+    {
+      "bib_data": {
+        "mms_id": "991009303568203842",
+        "bib_suppress_from_publishing": "true",
+        "title": "Laptop Long Term.",
+        "author": null,
+        "issn": null,
+        "isbn": null,
+        "complete_edition": "",
+        "link": "https://api-na.hosted.exlibrisgroup.com/almaws/v1/bibs/991009303568203842"
+      },
+      "holding_data": {
+        "holding_id": "22220499740003842",
+        "holding_suppress_from_publishing": "false",
+        "permanent_call_number_type": {
+          "value": "4",
+          "desc": "Shelving control number"
+        },
+        "permanent_call_number": "Laptop Long Term",
+        "call_number_type": {
+          "value": "4",
+          "desc": "Shelving control number"
+        },
+        "call_number": "Laptop Long Term",
+        "accession_number": "",
+        "copy_id": "",
+        "in_temp_location": false,
+        "temp_library": {
+          "value": null,
+          "desc": null
+        },
+        "temp_location": {
+          "value": null,
+          "desc": null
+        },
+        "temp_call_number_type": {
+          "value": "",
+          "desc": null
+        },
+        "temp_call_number": "",
+        "temp_call_number_source": "",
+        "temp_policy": {
+          "value": "",
+          "desc": null
+        },
+        "link": "https://api-na.hosted.exlibrisgroup.com/almaws/v1/bibs/991009303568203842/holdings/22220499740003842"
+      },
+      "item_data": {
+        "pid": "23230826090003842",
+        "barcode": "A10209067204",
+        "creation_date": "2021-09-02Z",
+        "modification_date": "2021-11-30Z",
+        "base_status": {
+          "value": "1",
+          "desc": "Item in place"
+        },
+        "awaiting_reshelving": false,
+        "physical_material_type": {
+          "value": "LPTOP",
+          "desc": "Laptop"
+        },
+        "policy": {
+          "value": "Fixed Laptop Time",
+          "desc": "Fixed Laptop Time"
+        },
+        "provenance": {
+          "value": "",
+          "desc": null
+        },
+        "po_line": "",
+        "year_of_issue": "",
+        "enumeration_a": "",
+        "enumeration_b": "",
+        "enumeration_c": "",
+        "enumeration_d": "",
+        "enumeration_e": "",
+        "enumeration_f": "",
+        "enumeration_g": "",
+        "enumeration_h": "",
+        "chronology_i": "",
+        "chronology_j": "",
+        "chronology_k": "",
+        "chronology_l": "",
+        "chronology_m": "",
+        "break_indicator": {
+          "value": "",
+          "desc": null
+        },
+        "pattern_type": {
+          "value": "",
+          "desc": null
+        },
+        "linking_number": "",
+        "type_of_unit": "",
+        "description": "",
+        "replacement_cost": 1500,
+        "receiving_operator": "",
+        "process_type": {
+          "value": "",
+          "desc": null
+        },
+        "inventory_number": "3Z17003",
+        "inventory_date": "2020-08-30Z",
+        "inventory_price": "",
+        "library": {
+          "value": "CLINE",
+          "desc": "Cline Library"
+        },
+        "location": {
+          "value": "medeq",
+          "desc": "Main Desk Equipment"
+        },
+        "alternative_call_number": "201",
+        "alternative_call_number_type": {
+          "value": "",
+          "desc": null
+        },
+        "storage_location_id": "",
+        "pages": "",
+        "pieces": "",
+        "public_note": "",
+        "fulfillment_note": "",
+        "internal_note_1": "",
+        "internal_note_2": "",
+        "internal_note_3": "",
+        "statistics_note_1": "",
+        "statistics_note_2": "",
+        "statistics_note_3": "",
+        "requested": false,
+        "edition": null,
+        "imprint": null,
+        "language": null,
+        "physical_condition": {
+          "value": null,
+          "desc": null
+        }
+      },
+      "link": "https://api-na.hosted.exlibrisgroup.com/almaws/v1/bibs/991009303568203842/holdings/22220499740003842/items/23230826090003842"
+    },
+    {
+      "bib_data": {
+        "mms_id": "991009303568203842",
+        "bib_suppress_from_publishing": "true",
+        "title": "Laptop Long Term.",
+        "author": null,
+        "issn": null,
+        "isbn": null,
+        "complete_edition": "",
+        "link": "https://api-na.hosted.exlibrisgroup.com/almaws/v1/bibs/991009303568203842"
+      },
+      "holding_data": {
+        "holding_id": "22229638490003842",
+        "holding_suppress_from_publishing": "false",
+        "permanent_call_number_type": {
+          "value": "4",
+          "desc": "Shelving control number"
+        },
+        "permanent_call_number": "Laptop Long Term",
+        "call_number_type": {
+          "value": "4",
+          "desc": "Shelving control number"
+        },
+        "call_number": "Laptop Long Term",
+        "accession_number": "",
+        "copy_id": "",
+        "in_temp_location": false,
+        "temp_library": {
+          "value": null,
+          "desc": null
+        },
+        "temp_location": {
+          "value": null,
+          "desc": null
+        },
+        "temp_call_number_type": {
+          "value": "",
+          "desc": null
+        },
+        "temp_call_number": "",
+        "temp_call_number_source": "",
+        "temp_policy": {
+          "value": "",
+          "desc": null
+        },
+        "link": "https://api-na.hosted.exlibrisgroup.com/almaws/v1/bibs/991009303568203842/holdings/22229638490003842"
+      },
+      "item_data": {
+        "pid": "23229638500003842",
+        "barcode": "A10209044793",
+        "creation_date": "2021-07-20Z",
+        "modification_date": "2021-08-13Z",
+        "base_status": {
+          "value": "0",
+          "desc": "Item not in place"
+        },
+        "awaiting_reshelving": false,
+        "physical_material_type": {
+          "value": "LPTOP",
+          "desc": "Laptop"
+        },
+        "policy": {
+          "value": "Fixed Laptop Time",
+          "desc": "Fixed Laptop Time"
+        },
+        "provenance": {
+          "value": "",
+          "desc": null
+        },
+        "po_line": "",
+        "year_of_issue": "",
+        "enumeration_a": "",
+        "enumeration_b": "",
+        "enumeration_c": "",
+        "enumeration_d": "",
+        "enumeration_e": "",
+        "enumeration_f": "",
+        "enumeration_g": "",
+        "enumeration_h": "",
+        "chronology_i": "",
+        "chronology_j": "",
+        "chronology_k": "",
+        "chronology_l": "",
+        "chronology_m": "",
+        "break_indicator": {
+          "value": "",
+          "desc": null
+        },
+        "pattern_type": {
+          "value": "",
+          "desc": null
+        },
+        "linking_number": "",
+        "type_of_unit": "",
+        "description": "",
+        "replacement_cost": 1500,
+        "receiving_operator": "",
+        "process_type": {
+          "value": "LOAN",
+          "desc": "Loan"
+        },
+        "inventory_number": "",
+        "inventory_price": "",
+        "library": {
+          "value": "NORTH_VALLEY",
+          "desc": "North Valley Library"
+        },
+        "location": {
+          "value": "northvaleq",
+          "desc": "North Valley Service Desk"
+        },
+        "alternative_call_number": "173",
+        "alternative_call_number_type": {
+          "value": "",
+          "desc": null
+        },
+        "storage_location_id": "",
+        "pages": "",
+        "pieces": "",
+        "public_note": "",
+        "fulfillment_note": "",
+        "internal_note_1": "",
+        "internal_note_2": "",
+        "internal_note_3": "",
+        "statistics_note_1": "",
+        "statistics_note_2": "",
+        "statistics_note_3": "",
+        "requested": false,
+        "edition": null,
+        "imprint": null,
+        "language": null,
+        "physical_condition": {
+          "value": null,
+          "desc": null
+        }
+      },
+      "link": "https://api-na.hosted.exlibrisgroup.com/almaws/v1/bibs/991009303568203842/holdings/22229638490003842/items/23229638500003842"
+    },
+    {
+      "bib_data": {
+        "mms_id": "991009303568203842",
+        "bib_suppress_from_publishing": "true",
+        "title": "Laptop Long Term.",
+        "author": null,
+        "issn": null,
+        "isbn": null,
+        "complete_edition": "",
+        "link": "https://api-na.hosted.exlibrisgroup.com/almaws/v1/bibs/991009303568203842"
+      },
+      "holding_data": {
+        "holding_id": "22229638490003842",
+        "holding_suppress_from_publishing": "false",
+        "permanent_call_number_type": {
+          "value": "4",
+          "desc": "Shelving control number"
+        },
+        "permanent_call_number": "Laptop Long Term",
+        "call_number_type": {
+          "value": "4",
+          "desc": "Shelving control number"
+        },
+        "call_number": "Laptop Long Term",
+        "accession_number": "",
+        "copy_id": "",
+        "in_temp_location": false,
+        "temp_library": {
+          "value": null,
+          "desc": null
+        },
+        "temp_location": {
+          "value": null,
+          "desc": null
+        },
+        "temp_call_number_type": {
+          "value": "",
+          "desc": null
+        },
+        "temp_call_number": "",
+        "temp_call_number_source": "",
+        "temp_policy": {
+          "value": "",
+          "desc": null
+        },
+        "link": "https://api-na.hosted.exlibrisgroup.com/almaws/v1/bibs/991009303568203842/holdings/22229638490003842"
+      },
+      "item_data": {
+        "pid": "23224989350003842",
+        "barcode": "A10209044353",
+        "creation_date": "2021-02-05Z",
+        "modification_date": "2021-11-05Z",
+        "base_status": {
+          "value": "1",
+          "desc": "Item in place"
+        },
+        "awaiting_reshelving": false,
+        "physical_material_type": {
+          "value": "LPTOP",
+          "desc": "Laptop"
+        },
+        "policy": {
+          "value": "Fixed Laptop Time",
+          "desc": "Fixed Laptop Time"
+        },
+        "provenance": {
+          "value": "",
+          "desc": null
+        },
+        "po_line": "",
+        "year_of_issue": "",
+        "enumeration_a": "",
+        "enumeration_b": "",
+        "enumeration_c": "",
+        "enumeration_d": "",
+        "enumeration_e": "",
+        "enumeration_f": "",
+        "enumeration_g": "",
+        "enumeration_h": "",
+        "chronology_i": "",
+        "chronology_j": "",
+        "chronology_k": "",
+        "chronology_l": "",
+        "chronology_m": "",
+        "break_indicator": {
+          "value": "",
+          "desc": null
+        },
+        "pattern_type": {
+          "value": "",
+          "desc": null
+        },
+        "linking_number": "",
+        "type_of_unit": "",
+        "description": "",
+        "replacement_cost": 1500,
+        "receiving_operator": "",
+        "process_type": {
+          "value": "",
+          "desc": null
+        },
+        "inventory_number": "",
+        "inventory_date": "2020-08-31Z",
+        "inventory_price": "",
+        "library": {
+          "value": "NORTH_VALLEY",
+          "desc": "North Valley Library"
+        },
+        "location": {
+          "value": "northvaleq",
+          "desc": "North Valley Service Desk"
+        },
+        "alternative_call_number": "184",
+        "alternative_call_number_type": {
+          "value": "",
+          "desc": null
+        },
+        "storage_location_id": "",
+        "pages": "",
+        "pieces": "",
+        "public_note": "",
+        "fulfillment_note": "",
+        "internal_note_1": "",
+        "internal_note_2": "",
+        "internal_note_3": "",
+        "statistics_note_1": "",
+        "statistics_note_2": "",
+        "statistics_note_3": "",
+        "requested": false,
+        "edition": null,
+        "imprint": null,
+        "language": null,
+        "physical_condition": {
+          "value": null,
+          "desc": null
+        }
+      },
+      "link": "https://api-na.hosted.exlibrisgroup.com/almaws/v1/bibs/991009303568203842/holdings/22229638490003842/items/23224989350003842"
+    }
+  ],
+  "total_record_count": 200
+}

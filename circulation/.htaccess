@@ -1,0 +1,6 @@
+<Files ~ "remote|ldap|test.*\.(html|php)$">
+PerlAuthenHandler NAU::Apache::AuthNAUZ
+AuthType NAUZ
+require valid-user
+</Files>
+

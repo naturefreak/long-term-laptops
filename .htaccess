@@ -1,0 +1,5 @@
+<FilesMatch "\.(htm|html|css|js|php)">
+PerlAuthenHandler NAU::Apache::AuthNAUZ
+AuthType NAUZ
+require valid-user
+</FilesMatch>

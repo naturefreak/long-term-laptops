@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<title>Remote Alma Circulation</title>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+	<!-- Force update by specifying metatags -->
+	<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+	<meta http-equiv="Pragma" content="no-cache" />
+	<meta http-equiv="Expires" content="0" />
+
+	<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+
+	<!-- Try switching to Bootstrap 5. Bundle includes Popper -->
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet"
+		integrity="sha384-rbsA2VBKQhggwzxH7pPCaAqO46MgnOM80zW1RWuH61DGLwZJEdK2Kadq2F9CUG65" crossorigin="anonymous">
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"
+		integrity="sha384-kenU1KFdBIe4zVF0s0G1M5b4hcpxyD9F7jL+jjXkk+Q2h455rYXK/7HAuoJl+0I4"
+		crossorigin="anonymous"></script>
+
+	<!-- <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css"/> -->
+	<link rel="stylesheet" href="https://netdna.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.css" />
+	<link rel="stylesheet" href="print.min.css" />
+
+	<link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+
+	<!-- Popper tooltip & popover support, must be loaded before bootstrap -->
+	<!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"></script> -->
+
+	<script src="print.min.js"></script>
+	<script src="remote.js"></script>
+</head>
+<style>
+	.container-fluid {
+		background-color: white;
+	}
+
+	.nau-bg {
+		background-color: #00274d;
+	}
+
+	.nau-header {
+		min-height: 40px;
+	}
+
+	.nau-header p {
+		color: white;
+		font-family: "acumin-pro", Arial, sans-serif;
+	}
+
+	/* Make font-awesome icons a bit larger than their defaults */
+	form .fa {
+		font-size: 140%;
+	}
+
+	h4 {
+		font-size: 1.2rem;
+	}
+
+	hr {
+		border: 2px solid lightgray;
+	}
+
+	.processingMsg {
+		display: none;
+	}
+
+	/* Find the divs that have buttons with icons & style the parent div (not the child) 
+	This along with the button styling will remove the spacing between input and button */
+	div.col-auto:has(> button.form-control) {
+		padding-left: 0;
+	}
+
+	button.form-control {
+		padding-left: 0;
+	}
+
+	/* To avoid strange word wrapping */
+	#locationInfo {
+		display: inline-block;
+	}
+</style>
+
+<body>
+	<!-- container-fluid will go to full width of all screens -->
+	<div class="container-fluid" id="content">
+		<div class="row justify-content-between px-2 pt-3 nau-bg">
+			<div class="col nau-header">
+				<a href="https://nau.edu/"><img src="naulogo-2715.png" width="320" class="img-fluid"></a>
+			</div>
+		</div>
+		<div class="row nau-bg px-2">
+			<div class="col nau-header">
+				<a href="https://nau.edu/library">
+					<p id="circLocation"></p>
+				</a>
+			</div>
+		</div>
+		<div class="row text-center py-2">
+			<div class="col">
+				<h3>Long-term Laptop Circulation Utility</h3>
+				<!-- <h4 class="text-danger">NEW! Separate Loan Laptop & Loan Charger fields</h4> -->
+			</div>
+		</div>
+
+		<div class="row mb-4 ms-lg-2">
+			<form id="remoteCircForm" name="remoteCircForm">
+
+				<div id="locn" class="row mt-3">
+					<div class="col-md-6">
+						<label for="locationSelect" class="form-label mb-0">Your Location</label>
+						<span id="locationInfo" class="ms-3 text-success"></span>
+						<select class="form-select" id="locationSelect">
+							<!-- Put Alma location codes in option values. Use '1' for no location chosen -->
+							<!-- <option selected value="1">Choose a location</option> -->
+							<option value="NORTH_VALLEY">North Valley</option>
+							<option value="CLINE">Cline Library</option>
+							<option value="YUMA">Yuma</option>
+							<option hidden value="1">Unknown Location</option>
+						</select>
+					</div>
+					<div class="col-md-6">
+						<div class="float-end">
+							<a href="#" id="clearBtn2">Clear all fields</a>
+						</div>
+					</div>
+				</div>
+				<hr>
+
+				<div id="hold" class="mt-3">
+					<div class="row align-items-center">
+						<div class="col-auto">Place Hold on a Laptop</div>
+						<div id="holdInfo" class="col-auto ml-1 text-success"></div>
+						<!-- <div class="col-auto ml-3 processingMsg" style="display: none;"> -->
+						<div class="col-auto ml-3 processingMsg">
+							Processing... <img src="loading-icon.gif">
+						</div>
+					</div>
+					<div class="row align-items-center">
+						<div class="col-auto">
+							<input type="text" class="form-control inputStudentId" name="holdStudentId"
+								placeholder="Enter Student ID (abc123)">
+						</div>
+						<div class="col-auto">
+							<input type="text" class="form-control inputBarcode" name="holdBarcode" placeholder="Scan Laptop barcode">
+						</div>
+						<div class="col-auto">
+							<!-- <button id="holdBtn" type="button" class="form-control btn rounded-0 mb-2" name="holdBtn" value="holdBtn"> -->
+							<button id="holdBtn" type="button" class="form-control btn" name="holdBtn" value="holdBtn">
+								<i class="fa fa-hand-paper-o" aria-hidden="true"></i>
+							</button>
+						</div>
+					</div>
+				</div>
+
+				<div id="cancelHold" class="mt-3 ms-3 ms-lg-4">
+					<div class="row align-items-center">
+						<div class="col-auto">Cancel a Hold</div>
+						<div id="cancelInfo" class="col-auto ml-1 text-success"></div>
+						<div class="col-auto ml-3 processingMsg" style="display: none;">
+							Processing... <img src="loading-icon.gif">
+						</div>
+					</div>
+					<div class="row align-items-center">
+						<div class="col-auto">
+							<input type="text" class="form-control inputStudentId" name="holdStudentId"
+								placeholder="Enter Student ID (abc123)">
+						</div>
+						<div class="col-auto">
+							<button id="cancelHoldBtn" type="button" class="form-control btn" name="cancelHoldBtn"
+								value="cancelHoldBtn">
+								<i class="fa fa-ban" aria-hidden="true"></i>
+							</button>
+						</div>
+					</div>
+				</div>
+				<hr>
+
+				<div id="loan" class="mt-3">
+					<div class="row align-items-center">
+						<div class="col-auto">Loan a Laptop (must be put on hold first)</div>
+						<div id="loanInfo" class="col-auto ml-1 text-success"></div>
+						<div class="col-auto ml-3 processingMsg" style="display: none;">
+							Processing... <img src="loading-icon.gif">
+						</div>
+					</div>
+					<div class="row align-items-center">
+						<div class="col-auto">
+							<input type="text" class="form-control inputStudentId" name="loanStudentId"
+								placeholder="Enter Student ID (abc123)">
+						</div>
+						<div class="col-auto">
+							<input type="text" class="form-control inputBarcode" name="loanBarcode" placeholder="Scan Laptop barcode">
+						</div>
+						<div class="col-auto">
+							<button id="loanBtn" type="button" class="form-control btn" name="loanBtn" value="loanBtn">
+								<i class="fa fa-sign-out" aria-hidden="true"></i>
+							</button>
+						</div>
+					</div>
+				</div>
+
+				<div id="loanCharger" class="mt-3">
+					<div class="row align-items-center">
+						<div class="col-auto">Loan a Charger (hold not required)</div>
+						<div id="loanChargerInfo" class="col-auto ml-1 text-success"></div>
+						<div class="col-auto ml-3 processingMsg" style="display: none;">
+							Processing... <img src="loading-icon.gif">
+						</div>
+					</div>
+					<div class="row align-items-center">
+						<div class="col-auto">
+							<input type="text" class="form-control inputStudentId" name="loanStudentId"
+								placeholder="Enter Student ID (abc123)">
+						</div>
+						<div class="col-auto">
+							<input type="text" class="form-control inputBarcode" name="loanBarcode"
+								placeholder="Scan Charger barcode">
+						</div>
+						<div class="col-auto">
+							<button id="loanChargerBtn" type="button" class="form-control btn" name="loanChargerBtn"
+								value="loanChargerBtn">
+								<i class="fa fa-sign-out" aria-hidden="true"></i>
+							</button>
+						</div>
+					</div>
+				</div>
+				<hr>
+
+				<div id="return" class="mt-3">
+					<div class="row align-items-center">
+						<div class="col-auto">Return an Item</div>
+						<div id="returnInfo" class="col-auto ml-1 text-success"></div>
+						<div class="col-auto ml-3 processingMsg" style="display: none;">
+							Processing... <img src="loading-icon.gif">
+						</div>
+					</div>
+					<div class="row align-items-center">
+						<div class="col-auto">
+							<input type="text" class="form-control inputBarcode" name="returnBarcode" placeholder="Scan barcode">
+						</div>
+						<div class="col-auto">
+							<button id="returnBtn" type="button" class="form-control btn" name="returnBtn" value="returnBtn">
+								<i class="fa fa-arrow-left" aria-hidden="true"></i>
+							</button>
+						</div>
+					</div>
+				</div>
+				<hr>
+
+				<div id="repair" class="mt-3">
+					<div class="row align-items-center">
+						<div class="col-auto">Place in Equipment Repair</div>
+						<div id="repairInfo" class="col-auto ml-1 text-success"></div>
+						<div class="col-auto ml-3 processingMsg" style="display: none;">
+							Processing... <img src="loading-icon.gif">
+						</div>
+					</div>
+					<div class="row align-items-center">
+						<div class="col-auto">
+							<input type="text" class="form-control inputBarcode" name="repairBarcode" placeholder="Scan barcode">
+						</div>
+						<div class="col-auto">
+							<button id="repairBtn" type="button" class="form-control btn" name="repairBtn" value="repairBtn">
+								<i class="fa fa-sign-out" aria-hidden="true"></i>
+							</button>
+						</div>
+					</div>
+				</div>
+
+				<div id="repairDone" class="mt-3 ms-3 ms-lg-4">
+					<div class="row align-items-center">
+						<div class="col-auto">Mark Repair Done</div>
+						<div id="repairDoneInfo" class="col-auto ml-1 text-success"></div>
+						<div class="col-auto ml-3 processingMsg" style="display: none;">
+							Processing... <img src="loading-icon.gif">
+						</div>
+					</div>
+					<div class="row align-items-center">
+						<div class="col-auto">
+							<input type="text" class="form-control inputBarcode" name="repairBarcode" placeholder="Scan barcode">
+						</div>
+						<div class="col-auto">
+							<button id="repairDoneBtn" type="button" class="form-control btn" name="repairDoneBtn"
+								value="repairDoneBtn">
+								<i class="fa fa-arrow-left" aria-hidden="true"></i>
+							</button>
+						</div>
+					</div>
+				</div>
+
+			</form>
+		</div>
+
+		<hr>
+		<div class="row mt-4 ms-lg-2">
+			<div class="col">
+				<div class="mb-2">
+					<a href="#" id="clearCircForm">Clear all fields</a>
+				</div>
+			</div>
+		</div>
+		<div class="row mt-2 ms-lg-2">
+			<div class="col">
+				<div class="mb-4">
+					<strong>Problems? Please call 928-523-2173</strong>
+				</div>
+			</div>
+		</div>
+	</div>
+
+
+	<!-- Modals for displaying messages to the user -->
+
+	<div class="modal fade" id="locationModal" tabindex="-1" role="dialog" aria-labelledby="locationModalHeader"
+		aria-hidden="true">
+		<div class="modal-dialog modal-dialog-centered" role="document">
+			<div class="modal-content">
+				<div class="modal-header">
+					<h3 class="modal-title" id="locationModalHeader"></h3>
+					<button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
+						<span aria-hidden="true">&times;</span>
+					</button>
+				</div>
+				<div class="modal-body">
+					<p id="locationModal1"></p>
+					<p id="locationModal2"></p>
+				</div>
+				<div class="modal-footer">
+					<button type="button" class="btn btn-primary" data-bs-dismiss="modal">Close</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+
+	<div class="modal fade" id="holdModal" tabindex="-1" role="dialog" aria-labelledby="holdModalHeader"
+		aria-hidden="true">
+		<div class="modal-dialog modal-dialog-centered" role="document">
+			<div class="modal-content">
+				<div class="modal-header">
+					<h3 class="modal-title" id="holdModalHeader"></h3>
+					<button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
+						<span aria-hidden="true">&times;</span>
+					</button>
+				</div>
+				<div class="modal-body">
+					<p id="holdModal1"></p>
+					<p id="holdModal2"></p>
+				</div>
+				<div class="modal-footer">
+					<button type="button" class="btn btn-primary" data-bs-dismiss="modal">Close</button>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="modal fade" id="loanModal" tabindex="-1" role="dialog" aria-labelledby="loanModalHeader"
+		aria-hidden="true">
+		<div class="modal-dialog modal-dialog-centered" role="document">
+			<div class="modal-content">
+				<div class="modal-header">
+					<h3 class="modal-title" id="loanModalHeader"></h3>
+					<button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
+						<span aria-hidden="true">&times;</span>
+					</button>
+				</div>
+				<div class="modal-body">
+					<p id="loanModal1"></p>
+					<p id="loanModal2"></p>
+				</div>
+				<div class="modal-footer">
+					<button type="button" class="btn btn-primary" data-bs-dismiss="modal">Close</button>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="modal fade" id="returnModal" tabindex="-1" role="dialog" aria-labelledby="returnModalHeader"
+		aria-hidden="true">
+		<div class="modal-dialog modal-dialog-centered" role="document">
+			<div class="modal-content">
+				<div class="modal-header">
+					<h3 class="modal-title" id="returnModalHeader"></h3>
+					<button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
+						<span aria-hidden="true">&times;</span>
+					</button>
+				</div>
+				<div class="modal-body">
+					<p id="returnModal1"></p>
+					<p id="returnModal2"></p>
+				</div>
+				<div class="modal-footer">
+					<button type="button" class="btn btn-primary" data-bs-dismiss="modal">Close</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="modal fade" id="repairModal" tabindex="-1" role="dialog" aria-labelledby="repairModalHeader"
+		aria-hidden="true">
+		<div class="modal-dialog modal-dialog-centered" role="document">
+			<div class="modal-content">
+				<div class="modal-header">
+					<h3 class="modal-title" id="repairModalHeader"></h3>
+					<button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
+						<span aria-hidden="true">&times;</span>
+					</button>
+				</div>
+				<div class="modal-body">
+					<p id="repairModal1"></p>
+					<p id="repairModal2"></p>
+				</div>
+				<div class="modal-footer">
+					<button type="button" class="btn btn-primary" data-bs-dismiss="modal">Close</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+</body>
+
+</html>
